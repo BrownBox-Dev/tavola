@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: tavola
+    runtime: node
+    plan: free
+    region: virginia
+    buildCommand: "true"
+    startCommand: node server.js --web web
+    healthCheckPath: /saude
