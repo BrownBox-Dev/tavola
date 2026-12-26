@@ -1,7 +1,7 @@
 'use strict';
 /*
  * Servidor da Tavola: salas por codigo + hospedagem do build Web.
- * Sem dependencias. Uso: node server.js [--port 8080] [--web pasta-do-build]
+ * Sem dependencias obrigatorias. Uso: node server.js [--port 8080] [--web pasta-do-build]
  *
  * O servidor nao conhece as regras: so repassa mensagens entre o anfitriao da
  * mesa (que decide tudo) e os jogadores. Por isso qualquer aparelho hospeda,
@@ -16,6 +16,8 @@
  *   {op:'kick', id}      (anfitriao)
  *   {op:'meta', meta}    (anfitriao)     dados para a lista de mesas abertas
  *   {op:'list'}                          {op:'tables', tables:[...]}
+ *   {op:'ia'}                            {op:'ia', on}   ha narrador por IA neste servidor?
+ *   {op:'ia', n, brief}                  {op:'ia', n, reply}   reply null = use o narrador do jogo
  *
  * O lugar de cada pessoa vem do proprio token: o mesmo token devolve o mesmo
  * lugar mesmo que o servidor tenha reiniciado. O anfitriao tambem recupera o
@@ -26,6 +28,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
+const { createTeller } = require('./narrador.js');
 
 const MAX_MSG = 1 << 20;        // 1 MiB por mensagem
 const MAX_PEERS = 16;          // pessoas na mesa, contando o anfitriao
@@ -41,6 +44,7 @@ function createServer(opts = {}) {
   const ttl = opts.ttl || ROOM_TTL;
   const rooms = new Map();
   const conns = new Set();
+  const teller = opts.teller || createTeller();
 
   const newCode = () => {
     let c;
@@ -67,8 +71,10 @@ function createServer(opts = {}) {
 
   // ------------------------------------------------------------ WebSocket
   class Conn {
-    constructor(sock) {
+    constructor(sock, ip) {
       this.sock = sock;
+      this.ip = ip;
+      this.asking = false;
       this.buf = Buffer.alloc(0);
       this.parts = [];
       this.partLen = 0;
@@ -176,6 +182,14 @@ function createServer(opts = {}) {
   }
   function handle(c, m) {
     if (m.op === 'ping') return c.send({ op: 'pong' });
+    if (m.op === 'ia') {
+      if (!m.brief) return c.send({ op: 'ia', on: teller.on() });
+      const n = m.n | 0;
+      if (c.asking) return c.send({ op: 'ia', n, reply: null });
+      c.asking = true;
+      teller.tell(m.brief, c.ip).catch(() => null).then((reply) => { c.asking = false; c.send({ op: 'ia', n, reply }); });
+      return;
+    }
     if (m.op === 'list') {
       const now = Date.now(), tables = [];
       for (const r of rooms.values()) {
@@ -251,7 +265,7 @@ function createServer(opts = {}) {
     if (req.method !== 'GET' && req.method !== 'HEAD') return end(405, 'Método não permitido');
     let url;
     try { url = decodeURIComponent(req.url.split('?')[0]); } catch { return end(400, 'Endereço inválido'); }
-    if (url === '/saude') return end(200, JSON.stringify({ ok: true, rooms: rooms.size, conns: conns.size }));
+    if (url === '/saude') return end(200, JSON.stringify({ ok: true, rooms: rooms.size, conns: conns.size, ia: teller.on() }));
     if (!web) return end(404, 'Servidor de salas da Tavola. Use --web para hospedar o jogo.');
     let file = path.join(web, path.normalize(url));
     if (file !== web && !file.startsWith(web + path.sep)) return end(403, 'Proibido');
@@ -298,7 +312,8 @@ function createServer(opts = {}) {
     const proto = (req.headers['sec-websocket-protocol'] || '').split(',')[0].trim();
     const line = /^[\w.+-]{1,60}$/.test(proto) ? `Sec-WebSocket-Protocol: ${proto}\r\n` : '';
     sock.write(`HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ${accept}\r\n${line}\r\n`);
-    const c = new Conn(sock);
+    // atras da hospedagem, o endereco real vem no cabecalho dela
+    const c = new Conn(sock, String(req.headers['cf-connecting-ip'] || (req.headers['x-forwarded-for'] || '').split(',')[0] || req.socket.remoteAddress || '').trim().slice(0, 60));
     if (head.length) c.feed(head);
   });
 

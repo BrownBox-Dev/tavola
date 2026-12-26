@@ -2,15 +2,15 @@
   {"url": "Engine/Config/StagedBuild_Tavola.ini", "size": 3, "sha1": "57218c316b6921e2cd61027a2387edc31a2d9471", "br": 0},
   {"url": "Engine/Content/Renderer/TessellationTable.bin", "size": 259568, "sha1": "3a3402ca2d3531ab8352c818ea1181288bd78c72", "br": 100032},
   {"url": "Engine/GlobalShaderCache-SP_WEBGPU_ES3_1_DEFERRED.bin", "size": 826187, "sha1": "a98682f0bc85f3fd589a27d7438e770c060f087f", "br": 100085, "tier": "deferred"},
-  {"url": "Tavola/Binaries/Wasm/Tavola-Wasm-Shipping.js", "size": 283840, "sha1": "5a6c9be79046bce4be8128b17511e30d24263e46", "br": 56515},
-  {"url": "Tavola/Binaries/Wasm/Tavola-Wasm-Shipping.wasm", "size": 148667697, "sha1": "d75b980f3dc58f822e9dca9904bb221387a0b810", "br": 27439898, "code": "e0e5398a82b221dd30f25135772612d119eff108"},
-  {"url": "Tavola/Content/Paks/Tavola-Wasm.pak", "size": 50356948, "sha1": "134ab82b098cba6622d9c3249003e6d1e213f3f4", "br": 0},
-  {"url": "Tavola/Content/Paks/Tavola-Wasm.ucas", "size": 25487008, "sha1": "9bab521932bb5a6695f2d8e5563b684f0764a8b2", "br": 0},
-  {"url": "Tavola/Content/Paks/Tavola-Wasm.utoc", "size": 113705, "sha1": "81547b040a0db61c2d65c8dfadbad3c7e6cb93fb", "br": 60751},
+  {"url": "Tavola/Binaries/Wasm/Tavola-Wasm-Shipping.js", "size": 283840, "sha1": "804621edc91da6e103e793ecd63663c124058a4a", "br": 56427},
+  {"url": "Tavola/Binaries/Wasm/Tavola-Wasm-Shipping.wasm", "size": 149347129, "sha1": "735470792d48d0add3ec5055a88f6a64370b0d25", "br": 27615388, "code": "98b89326b401d162fdd4751a3cfd531440943722"},
+  {"url": "Tavola/Content/Paks/Tavola-Wasm.pak", "size": 62983329, "sha1": "ea39de48997e0b49c32c155152cdfedbfdda4e17", "br": 0},
+  {"url": "Tavola/Content/Paks/Tavola-Wasm.ucas", "size": 25515968, "sha1": "34c5cf9937f5ec7c43e41a08820664d801187fd1", "br": 0},
+  {"url": "Tavola/Content/Paks/Tavola-Wasm.utoc", "size": 113856, "sha1": "c27647b90d1b6966911cee25b624d8d160350d96", "br": 60698},
   {"url": "Tavola/Content/Paks/global.ucas", "size": 16, "sha1": "e129f27c5103bc5cc44bcdf0a15e160d445066ff", "br": 0},
   {"url": "Tavola/Content/Paks/global.utoc", "size": 206, "sha1": "feefe947075479c18ecefc4229e5e36a5e043313", "br": 0},
   {"url": "Tavola/Content/ShaderArchive-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode", "size": 5542677, "sha1": "aa0911fa6ec12ca31dd8827f6dd8f3461e2a4e00", "br": 2700185, "tier": "deferred"},
-  {"url": "Tavola/Content/ShaderArchive-Tavola-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode", "size": 1782599, "sha1": "51bf868544b18caeee935dee04634f28863cd469", "br": 941562, "tier": "deferred"},
+  {"url": "Tavola/Content/ShaderArchive-Tavola-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode", "size": 1809020, "sha1": "94e88edffbf531c45a4c05d849f27ece173b2f70", "br": 950122, "tier": "deferred"},
   {"url": "Tavola/Content/ShaderTypeInfo-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo", "size": 22676, "sha1": "ff99cee944d80672fc47acbb2249cc638ffbc548", "br": 7215, "tier": "deferred"},
-  {"url": "Tavola/Content/ShaderTypeInfo-Tavola-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo", "size": 7524, "sha1": "1561757d1a5600b4b7edfd6358b595e0023dac59", "br": 938, "tier": "deferred"}
+  {"url": "Tavola/Content/ShaderTypeInfo-Tavola-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo", "size": 7620, "sha1": "8b869c96eb124f448b5eccaabf6694117cc798c6", "br": 946, "tier": "deferred"}
 ]

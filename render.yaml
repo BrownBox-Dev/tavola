@@ -4,6 +4,9 @@ services:
     runtime: node
     plan: free
     region: virginia
-    buildCommand: "true"
+    buildCommand: npm install --omit=dev --no-audit --no-fund
     startCommand: node server.js --web web
     healthCheckPath: /saude
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
