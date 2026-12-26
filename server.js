@@ -292,7 +292,10 @@ function createServer(opts = {}) {
         return fs.createReadStream(file + '.br').on('error', () => res.destroy()).pipe(zlib.createBrotliDecompress()).on('error', () => res.destroy()).pipe(res);
       }
       let start = 0, stop = st.size - 1;
-      const rg = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+      // o navegador guardou pedacos de outra versao (If-None-Match ou If-Range que nao bate): vai o arquivo inteiro,
+      // senao ele emenda o velho com o novo e o jogo nao abre
+      const same = !req.headers['if-none-match'] && (!req.headers['if-range'] || req.headers['if-range'].trim() === tag);
+      const rg = same && /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
       if (rg && (rg[1] || rg[2])) {
         if (rg[1]) { start = +rg[1]; if (rg[2]) stop = Math.min(stop, +rg[2]); } else start = Math.max(0, st.size - +rg[2]);
         if (start > stop) { res.setHeader('Content-Range', 'bytes */' + st.size); return end(416, 'Intervalo inválido'); }
